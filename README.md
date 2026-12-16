@@ -8605,4 +8605,104 @@ Input: `Java is easy to learn`
 ### Challenge Completed
 
 Day 79 of my **365 Days of Java Challenge**.
+# Day 80 - Count Vowels and Consonants in a String
 
+## Program
+
+**Count Vowels and Consonants in a String using Java**
+
+### Objective
+
+Write a Java program to count the total number of vowels and consonants in a string entered by the user.
+
+### Code
+
+```java
+import java.util.Scanner;
+
+public class Day80_CountVowelsAndConsonants {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine().toLowerCase();
+
+        int vowels = 0, consonants = 0;
+
+        for (char ch : str.toCharArray()) {
+            if (ch >= 'a' && ch <= 'z') {
+                if ("aeiou".indexOf(ch) != -1) {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            }
+        }
+
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Consonants: " + consonants);
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: Hello World
+Vowels: 3
+Consonants: 7
+```
+
+### Another Example
+
+```text
+Enter a string: Java Programming
+Vowels: 5
+Consonants: 10
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `toLowerCase()` converts all characters into lowercase.
+- `toCharArray()` converts the string into a character array.
+- The program checks whether each character is an alphabet letter.
+- `indexOf()` checks whether the character is a vowel.
+- If it is a vowel, the vowel count increases.
+- Otherwise, the consonant count increases.
+- Finally, both counts are displayed.
+
+### Dry Run
+
+Input: `Hello`
+
+| Character | Type | Vowels | Consonants |
+|---|---|---:|---:|
+| H | Consonant | 0 | 1 |
+| e | Vowel | 1 | 1 |
+| l | Consonant | 1 | 2 |
+| l | Consonant | 1 | 3 |
+| o | Vowel | 2 | 3 |
+
+**Final Output:**
+- Vowels = 2
+- Consonants = 3
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(n), due to the character array.
+
+### Key Learnings
+
+- Counting vowels and consonants in Java.
+- String manipulation using `toLowerCase()`.
+- Converting strings into character arrays.
+- Using `indexOf()` to identify vowels.
+- Applying loops and conditional statements.
+
+### Challenge Completed
+
+Day 80 of my **365 Days of Java Challenge**.
