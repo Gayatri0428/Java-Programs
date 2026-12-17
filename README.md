@@ -8706,3 +8706,103 @@ Input: `Hello`
 ### Challenge Completed
 
 Day 80 of my **365 Days of Java Challenge**.
+# Day 81 - Check Whether a String Is a Palindrome
+
+## Program
+
+**Check Whether a String Is a Palindrome Using Java**
+
+### Objective
+
+Write a Java program to check whether a given string is a palindrome or not.
+
+A palindrome is a word that reads the same forward and backward.
+
+**Examples:** madam, level, radar, malayalam.
+
+### Code
+
+```java
+import java.util.Scanner;
+
+public class Day81_StringPalindrome {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine().toLowerCase();
+
+        String reverse = new StringBuilder(str).reverse().toString();
+
+        if (str.equals(reverse)) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not a Palindrome");
+        }
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: madam
+Palindrome
+```
+
+### Another Example
+
+```text
+Enter a string: hello
+Not a Palindrome
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `toLowerCase()` converts the string into lowercase.
+- `StringBuilder` creates a mutable string.
+- `reverse()` reverses the given string.
+- `toString()` converts the reversed result into a string.
+- `equals()` compares the original string with the reversed string.
+- If both are equal, the string is a palindrome; otherwise, it is not.
+
+### Dry Run
+
+Input: `madam`
+
+| Original Character | Reverse Character |
+|---|---|
+| m | m |
+| a | a |
+| d | d |
+| a | a |
+| m | m |
+
+Original String: `madam`
+
+Reversed String: `madam`
+
+Comparison: `madam.equals(madam)` → `true`
+
+**Final Output:** `Palindrome`
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(n)
+
+### Key Learnings
+
+- Understanding palindrome strings.
+- Reversing strings using `StringBuilder`.
+- Using the `reverse()` method.
+- Comparing strings using `equals()`.
+- Applying conditional statements.
+
+### Challenge Completed
+
+Day 81 of my **365 Days of Java Challenge**.
+
