@@ -8805,4 +8805,102 @@ Comparison: `madam.equals(madam)` → `true`
 ### Challenge Completed
 
 Day 81 of my **365 Days of Java Challenge**.
+# Day 82 - Reverse a String Without Using Built-in reverse() Method
 
+## Program
+
+**Reverse a String Without Using Built-in reverse() Method in Java**
+
+### Objective
+
+Write a Java program to reverse a given string without using the built-in `reverse()` method.
+
+### Code
+
+```java
+import java.util.Scanner;
+
+public class Day82_ReverseStringWithoutReverse {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine();
+
+        String reversed = "";
+
+        for (int i = str.length() - 1; i >= 0; i--) {
+            reversed += str.charAt(i);
+        }
+
+        System.out.println("Reversed string: " + reversed);
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: Java
+Reversed string: avaJ
+```
+
+### Another Example
+
+```text
+Enter a string: Hello
+Reversed string: olleH
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `length()` returns the total number of characters.
+- The `for` loop starts from the last character.
+- `charAt(i)` accesses each character using its index.
+- Each character is appended to the `reversed` string.
+- The loop continues until the first character is reached.
+- Finally, the reversed string is displayed.
+
+### Dry Run
+
+Input: `JAVA`
+
+| Iteration | Character | Reversed |
+|---|---|---|
+| 1 | A | A |
+| 2 | V | AV |
+| 3 | A | AVA |
+| 4 | J | AVAJ |
+
+**Final Output:** `AVAJ`
+
+### Algorithm
+
+1. Start the program.
+2. Read a string from the user.
+3. Initialize an empty string named `reversed`.
+4. Start a loop from the last index.
+5. Extract each character using `charAt(i)`.
+6. Append each character to the reversed string.
+7. Display the reversed string.
+8. Stop the program.
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n²), because repeated string concatenation creates new strings.
+- **Space Complexity:** O(n).
+
+### Key Learnings
+
+- Reversing a string using a loop.
+- Accessing characters using `charAt()`.
+- Understanding string indexing.
+- Working with `length()`.
+- Reversing strings without using the built-in `reverse()` method.
+
+### Challenge Completed
+
+Day 82 of my **365 Days of Java Challenge**.
