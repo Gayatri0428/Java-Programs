@@ -8904,3 +8904,101 @@ Input: `JAVA`
 ### Challenge Completed
 
 Day 82 of my **365 Days of Java Challenge**.
+# Day 83 - Find the Length of a String Without Using length() Method
+
+## Program
+
+**Find the Length of a String Without Using the length() Method in Java**
+
+### Objective
+
+Write a Java program to find the total number of characters in a string without using the built-in `length()` method.
+
+### Code
+
+```java
+import java.util.Scanner;
+
+public class Day83_FindStringLength {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine();
+
+        int count = 0;
+
+        for (char ch : str.toCharArray()) {
+            count++;
+        }
+
+        System.out.println("Length of the string: " + count);
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: Java
+Length of the string: 4
+```
+
+### Another Example
+
+```text
+Enter a string: Hello World
+Length of the string: 11
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `toCharArray()` converts the string into a character array.
+- A for-each loop visits every character.
+- The `count` variable increases by one for each character.
+- Finally, the program displays the total character count.
+
+### Dry Run
+
+Input: `JAVA`
+
+| Character | Count |
+|---|---:|
+| J | 1 |
+| A | 2 |
+| V | 3 |
+| A | 4 |
+
+**Final Output:** `4`
+
+### Algorithm
+
+1. Start the program.
+2. Read a string from the user.
+3. Initialize `count = 0`.
+4. Convert the string into a character array.
+5. Traverse each character using a for-each loop.
+6. Increment the count for every character.
+7. Display the total number of characters.
+8. Stop the program.
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(n), for the character array.
+
+### Key Learnings
+
+- Finding string length without using `length()`.
+- Converting strings into character arrays.
+- Using for-each loops.
+- Understanding counter variables.
+- Counting spaces as characters.
+
+### Challenge Completed
+
+Day 83 of my **365 Days of Java Challenge**.
+
