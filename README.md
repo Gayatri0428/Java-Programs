@@ -9001,4 +9001,129 @@ Input: `JAVA`
 ### Challenge Completed
 
 Day 83 of my **365 Days of Java Challenge**.
+# Day 84 - Count the Frequency of Each Character in a String
+
+## Program
+
+**Count the Frequency of Each Character in a String Using Java**
+
+### Objective
+
+Write a Java program to count how many times each character appears in a given string using `LinkedHashMap`.
+
+### Code
+
+```java
+import java.util.*;
+
+public class Day84_CharacterFrequency {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine().toLowerCase();
+
+        HashMap<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            if (ch != ' ') {
+                map.put(ch, map.getOrDefault(ch, 0) + 1);
+            }
+        }
+
+        System.out.println("Character Frequencies:");
+
+        for (char ch : map.keySet()) {
+            System.out.println(ch + " : " + map.get(ch));
+        }
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: programming
+
+Character Frequencies:
+p : 1
+r : 2
+o : 1
+g : 2
+a : 1
+m : 2
+i : 1
+n : 1
+```
+
+### Another Example
+
+```text
+Enter a string: banana
+
+Character Frequencies:
+b : 1
+a : 3
+n : 2
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `toLowerCase()` converts all characters into lowercase.
+- `LinkedHashMap` stores each character and its frequency while preserving insertion order.
+- `toCharArray()` converts the string into a character array.
+- `getOrDefault(ch, 0)` gets the existing frequency or returns zero if the character is new.
+- `put()` updates the character frequency.
+- `keySet()` retrieves all unique characters.
+- Finally, the program displays each character with its frequency.
+
+### Dry Run
+
+Input: `banana`
+
+| Character | Frequency |
+|---|---:|
+| b | 1 |
+| a | 3 |
+| n | 2 |
+
+**Final Result:**
+
+```text
+b : 1
+a : 3
+n : 2
+```
+
+### Algorithm
+
+1. Start the program.
+2. Read a string from the user.
+3. Convert the string into lowercase.
+4. Create a `LinkedHashMap` to store characters and frequencies.
+5. Traverse each character in the string.
+6. Ignore spaces.
+7. Update the frequency using `getOrDefault()`.
+8. Display each character and its frequency.
+9. Stop the program.
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n) average
+- **Space Complexity:** O(k), where k is the number of distinct characters.
+
+### Key Learnings
+
+- Counting character frequencies in Java.
+- Using `LinkedHashMap` to preserve insertion order.
+- Understanding `getOrDefault()` and `put()`.
+- Iterating through map keys using `keySet()`.
+- Removing spaces from frequency counting.
+
+### Challenge Completed
+
+Day 84 of my **365 Days of Java Challenge**.
 
