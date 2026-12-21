@@ -9127,3 +9127,128 @@ n : 2
 
 Day 84 of my **365 Days of Java Challenge**.
 
+# Day 85 - Find the First Non-Repeating Character in a String
+
+## Program
+
+**Find the First Non-Repeating Character Using HashMap in Java**
+
+### Objective
+
+Write a Java program to find the first character in a string that appears only once using `LinkedHashMap`.
+
+### Code
+
+```java
+import java.util.*;
+
+public class Day85_FirstNonRepeatingCharacter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine().toLowerCase();
+
+        LinkedHashMap<Character, Integer> map = new LinkedHashMap<>();
+
+        for (char ch : str.toCharArray()) {
+            if (ch != ' ') {
+                map.put(ch, map.getOrDefault(ch, 0) + 1);
+            }
+        }
+
+        boolean found = false;
+
+        for (char ch : map.keySet()) {
+            if (map.get(ch) == 1) {
+                System.out.println("First non-repeating character: " + ch);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No non-repeating character found.");
+        }
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: programming
+First non-repeating character: p
+```
+
+### Another Example
+
+```text
+Enter a string: aabbcc
+No non-repeating character found.
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `toLowerCase()` converts the string into lowercase.
+- `LinkedHashMap` stores each character and its frequency in insertion order.
+- `toCharArray()` converts the string into a character array.
+- `getOrDefault()` retrieves the existing frequency or returns zero.
+- `put()` updates the frequency of each character.
+- `keySet()` retrieves all unique characters.
+- The program checks which character has a frequency of 1.
+- The first matching character is displayed.
+
+### Dry Run
+
+Input: `programming`
+
+| Character | Frequency |
+|---|---:|
+| p | 1 |
+| r | 2 |
+| o | 1 |
+| g | 2 |
+| a | 1 |
+| m | 2 |
+| i | 1 |
+| n | 1 |
+
+The first character with frequency 1 is `p`.
+
+**Final Output:** `p`
+
+### Algorithm
+
+1. Start the program.
+2. Read a string from the user.
+3. Convert the string into lowercase.
+4. Create a `LinkedHashMap`.
+5. Traverse each character in the string.
+6. Count the frequency of every character.
+7. Ignore spaces.
+8. Traverse the map in insertion order.
+9. Find the first character whose frequency is 1.
+10. Display the result.
+11. If no such character exists, display an appropriate message.
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n) average
+- **Space Complexity:** O(k), where k is the number of distinct characters.
+
+### Key Learnings
+
+- Finding the first non-repeating character.
+- Understanding character frequency counting.
+- Using `LinkedHashMap` to maintain insertion order.
+- Applying `getOrDefault()` and `keySet()`.
+- Using Boolean variables and conditional statements.
+
+### Challenge Completed
+
+Day 85 of my **365 Days of Java Challenge**.
+
