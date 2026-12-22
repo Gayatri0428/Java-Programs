@@ -9251,4 +9251,116 @@ The first character with frequency 1 is `p`.
 ### Challenge Completed
 
 Day 85 of my **365 Days of Java Challenge**.
+# Day 86 - Find the First Repeating Character in a String
+
+## Program
+
+**Find the First Repeating Character Using HashSet in Java**
+
+### Objective
+
+Write a Java program to find the first character that appears more than once in a given string using `HashSet`.
+
+### Code
+
+```java
+import java.util.*;
+
+public class Day86_FirstRepeatingCharacter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine().toLowerCase();
+
+        HashSet<Character> set = new HashSet<>();
+
+        for (char ch : str.toCharArray()) {
+            if (ch == ' ') {
+                continue;
+            }
+
+            if (!set.add(ch)) {
+                System.out.println("First repeating character: " + ch);
+                sc.close();
+                return;
+            }
+        }
+
+        System.out.println("No repeating character found.");
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: programming
+First repeating character: r
+```
+
+### Another Example
+
+```text
+Enter a string: abcde
+No repeating character found.
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `toLowerCase()` converts the string into lowercase.
+- `HashSet` stores the characters that have already been visited.
+- `toCharArray()` converts the string into a character array.
+- `set.add(ch)` returns `true` if the character is new.
+- If `set.add(ch)` returns `false`, the character already exists in the set.
+- The program prints the first repeating character and stops.
+- If no repeated character exists, it displays an appropriate message.
+
+### Dry Run
+
+Input: `programming`
+
+| Character | Already Exists? | Result |
+|---|---|---|
+| p | No | Add p |
+| r | No | Add r |
+| o | No | Add o |
+| g | No | Add g |
+| r | Yes | Repeating character found |
+
+**Final Output:** `r`
+
+### Algorithm
+
+1. Start the program.
+2. Read a string from the user.
+3. Convert the string into lowercase.
+4. Create an empty `HashSet`.
+5. Traverse each character in the string.
+6. Ignore spaces.
+7. Check whether the character is already present using `add()`.
+8. If the character already exists, print it and stop.
+9. Otherwise, continue checking the remaining characters.
+10. If no repeated character is found, display a message.
+11. Stop the program.
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n) average
+- **Space Complexity:** O(k), where k is the number of distinct characters.
+
+### Key Learnings
+
+- Finding the first repeating character in a string.
+- Using `HashSet` for duplicate detection.
+- Understanding the `add()` method.
+- Working with character arrays.
+- Applying loops and conditional statements.
+
+### Challenge Completed
+
+Day 86 of my **365 Days of Java Challenge**.
 
