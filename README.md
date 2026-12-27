@@ -9363,4 +9363,144 @@ Input: `programming`
 ### Challenge Completed
 
 Day 86 of my **365 Days of Java Challenge**.
+# Day 87 - Check Whether Two Strings Are Anagrams Using HashMap
 
+## Program
+
+**Check Whether Two Strings Are Anagrams Using HashMap in Java**
+
+### Objective
+
+Write a Java program to check whether two strings are anagrams using `HashMap`.
+
+Anagrams are two strings that contain the same characters with the same frequency but in a different order.
+
+**Example:** `listen` and `silent`.
+
+### Code
+
+```java
+import java.util.*;
+
+public class Day87_CheckAnagramsUsingHashMap {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter first string: ");
+        String s1 = sc.nextLine().toLowerCase().replace(" ", "");
+
+        System.out.print("Enter second string: ");
+        String s2 = sc.nextLine().toLowerCase().replace(" ", "");
+
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        for (char ch : s1.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        for (char ch : s2.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) - 1);
+        }
+
+        boolean anagram = true;
+
+        for (int count : map.values()) {
+            if (count != 0) {
+                anagram = false;
+                break;
+            }
+        }
+
+        if (anagram) {
+            System.out.println("Strings are Anagrams.");
+        } else {
+            System.out.println("Strings are Not Anagrams.");
+        }
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter first string: listen
+Enter second string: silent
+Strings are Anagrams.
+```
+
+### Another Example
+
+```text
+Enter first string: hello
+Enter second string: world
+Strings are Not Anagrams.
+```
+
+### How It Works
+
+- `Scanner` reads two strings from the user.
+- `toLowerCase()` converts both strings into lowercase.
+- `replace(" ", "")` removes spaces.
+- `HashMap` stores the frequency of each character.
+- The first loop increases the character frequency.
+- The second loop decreases the character frequency.
+- `getOrDefault()` retrieves the current frequency or returns zero.
+- `values()` retrieves all frequency differences.
+- If every frequency difference is zero, the strings are anagrams.
+
+### Dry Run
+
+Input:
+- First string: `listen`
+- Second string: `silent`
+
+| Character | First String Count | Second String Count | Difference |
+|---|---:|---:|---:|
+| l | 1 | 1 | 0 |
+| i | 1 | 1 | 0 |
+| s | 1 | 1 | 0 |
+| t | 1 | 1 | 0 |
+| e | 1 | 1 | 0 |
+| n | 1 | 1 | 0 |
+
+All character frequency differences are zero.
+
+**Final Output:** `Strings are Anagrams.`
+
+### Algorithm
+
+1. Start the program.
+2. Read two strings from the user.
+3. Convert both strings into lowercase.
+4. Remove spaces from both strings.
+5. Create a `HashMap` to store character frequencies.
+6. Increase the frequency of each character in the first string.
+7. Decrease the frequency of each character in the second string.
+8. Check whether all frequency values are zero.
+9. If all values are zero, print "Strings are Anagrams."
+10. Otherwise, print "Strings are Not Anagrams."
+11. Stop the program.
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n + m) average
+- **Space Complexity:** O(k)
+
+Where:
+- n = length of the first string.
+- m = length of the second string.
+- k = number of distinct characters.
+
+### Key Learnings
+
+- Understanding anagram strings.
+- Using `HashMap` for character frequency counting.
+- Applying `getOrDefault()` to update frequencies.
+- Using `values()` to check frequency differences.
+- Comparing two strings efficiently.
+
+### Challenge Completed
+
+Day 87 of my **365 Days of Java Challenge**.
