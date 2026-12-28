@@ -9504,3 +9504,116 @@ Where:
 ### Challenge Completed
 
 Day 87 of my **365 Days of Java Challenge**.
+# Day 88 - Check Whether a String Contains Only Digits
+
+## Program
+
+**Check Whether a String Contains Only Digits Using Java**
+
+### Objective
+
+Write a Java program to check whether a given string contains only numeric digits (0–9) using a loop and conditional statements.
+
+### Code
+
+```java
+import java.util.Scanner;
+
+public class Day88_CheckOnlyDigits {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a string: ");
+        String str = sc.nextLine();
+
+        boolean isDigit = !str.isEmpty();
+
+        for (int i = 0; i < str.length(); i++) {
+            if (str.charAt(i) < '0' || str.charAt(i) > '9') {
+                isDigit = false;
+                break;
+            }
+        }
+
+        if (isDigit) {
+            System.out.println("String contains only digits.");
+        } else {
+            System.out.println("String does not contain only digits.");
+        }
+
+        sc.close();
+    }
+}
+```
+
+### Sample Output
+
+```text
+Enter a string: 123456
+String contains only digits.
+```
+
+### Another Example
+
+```text
+Enter a string: Java123
+String does not contain only digits.
+```
+
+### How It Works
+
+- `Scanner` reads the string from the user.
+- `isEmpty()` checks whether the input is empty.
+- `length()` returns the number of characters.
+- `charAt(i)` accesses each character.
+- The program checks whether every character is between `'0'` and `'9'`.
+- If any character is not a digit, `isDigit` becomes false.
+- `break` stops the loop immediately.
+- Finally, the program displays the result.
+
+### Dry Run
+
+Input: `12345`
+
+| Character | Digit Check | Result |
+|---|---|---|
+| 1 | Yes | Continue |
+| 2 | Yes | Continue |
+| 3 | Yes | Continue |
+| 4 | Yes | Continue |
+| 5 | Yes | Continue |
+
+**Final Output:** `String contains only digits.`
+
+### Algorithm
+
+1. Start the program.
+2. Read a string from the user.
+3. Initialize a Boolean variable `isDigit`.
+4. Traverse each character using a for loop.
+5. Check whether the character is between 0 and 9.
+6. If any character is not a digit, set `isDigit` to false.
+7. Stop the loop using `break`.
+8. Display whether the string contains only digits.
+9. Stop the program.
+
+### Time and Space Complexity
+
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(1)
+
+Where n is the length of the input string.
+
+### Key Learnings
+
+- Checking numeric characters in Java.
+- Using `charAt()` to access individual characters.
+- Understanding Boolean variables.
+- Applying conditional statements.
+- Using `break` to stop a loop.
+- Validating user input.
+
+### Challenge Completed
+
+Day 88 of my **365 Days of Java Challenge**.
+
