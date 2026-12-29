@@ -9616,4 +9616,57 @@ Where n is the length of the input string.
 ### Challenge Completed
 
 Day 88 of my **365 Days of Java Challenge**.
+# Day 89 – Count Letters, Digits and Special Characters in Java 🚀
+
+## 📌 Objective
+To write a Java program to count the number of letters, digits, and special characters in a given string.
+
+## 💻 Program
+**File Name:** `day89_CountDigitsLettersSpecialCharacters.java`
+
+## 🧠 Concepts Used
+- String handling
+- Character class methods
+- `Character.isLetter()`
+- `Character.isDigit()`
+- For loop
+- If-else conditional statements
+- Scanner class for user input
+
+## ⚙️ Algorithm
+1. Import the Scanner class.
+2. Read a string from the user.
+3. Initialize three counters: letters, digits, and special characters.
+4. Traverse each character using a for loop.
+5. Check whether the character is a letter using `Character.isLetter()`.
+6. Check whether the character is a digit using `Character.isDigit()`.
+7. If neither condition is true, increment the special character counter.
+8. Display the total count of letters, digits, and special characters.
+
+## 📥 Sample Input
+```text
+Enter a string: Gayathri123@Java!
+```
+
+## 📤 Sample Output
+```text
+Letters: 11
+Digits: 3
+Special Characters: 2
+```
+
+## 🔍 Explanation
+For the input `Gayathri123@Java!`:
+- Letters = 11
+- Digits = 3
+- Special Characters = 2 (`@` and `!`)
+
+## 📚 What I Learned
+- Learned how to traverse a string character by character.
+- Understood the use of Java Character class methods.
+- Practiced counting different character types.
+- Improved string manipulation and logical thinking skills.
+
+## 🎯 Daily Progress
+Successfully completed **Day 89** of my 365 Days of Java Challenge!
 
