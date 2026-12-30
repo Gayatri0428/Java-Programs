@@ -9669,4 +9669,54 @@ For the input `Gayathri123@Java!`:
 
 ## 🎯 Daily Progress
 Successfully completed **Day 89** of my 365 Days of Java Challenge!
+# Day 90 – Check Whether Two Strings Are Rotations of Each Other 🚀
+
+## 📌 Objective
+To write a Java program to check whether one string is a rotation of another string.
+
+## 💻 Program
+**File Name:** `day90_CheckStringRotation.java`
+
+## 🧠 Concepts Used
+- String handling
+- Scanner class
+- String concatenation
+- `length()` method
+- `contains()` method
+- If-else conditional statements
+
+## ⚙️ Algorithm
+1. Import the Scanner class.
+2. Read two strings from the user.
+3. Check whether both strings have equal lengths.
+4. Concatenate the first string with itself.
+5. Check whether the second string is present in the concatenated string using `contains()`.
+6. If both conditions are true, print that the strings are rotations.
+7. Otherwise, print that the strings are not rotations.
+
+## 📥 Sample Input
+```text
+Enter first string: ABCD
+Enter second string: CDAB
+```
+
+## 📤 Sample Output
+```text
+Strings are rotations
+```
+
+## 🔍 Explanation
+- First String = `ABCD`
+- Second String = `CDAB`
+- Concatenated String = `ABCDABCD`
+- Since `CDAB` is present in `ABCDABCD`, both strings are rotations of each other.
+
+## 📚 What I Learned
+- Learned how to check string rotations.
+- Understood string concatenation.
+- Practiced using the `contains()` method.
+- Improved logical thinking and string manipulation skills.
+
+## 🎯 Daily Progress
+Successfully completed **Day 90** of my 365 Days of Java Challenge!
 
