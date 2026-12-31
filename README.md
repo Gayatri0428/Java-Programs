@@ -9719,4 +9719,58 @@ Strings are rotations
 
 ## 🎯 Daily Progress
 Successfully completed **Day 90** of my 365 Days of Java Challenge!
+# Day 91 – First Non-Repeating Character in a String 🚀
 
+## 📌 Objective
+To write a Java program to find the first character that appears only once in a given string.
+
+## 💻 Program
+**File Name:** `day91_FirstNonRepeatingCharacter.java`
+
+## 🧠 Concepts Used
+- String handling
+- Scanner class
+- Nested for loops
+- Character comparison
+- If-else statements
+- Boolean variables
+- String `length()` and `charAt()` methods
+
+## ⚙️ Algorithm
+1. Import the Scanner class.
+2. Read a string from the user.
+3. Initialize a boolean variable `found` as false.
+4. Use an outer for loop to access each character.
+5. Use an inner for loop to count the frequency of each character.
+6. If the frequency is equal to 1, print that character.
+7. Set `found` to true and stop the loop.
+8. If no non-repeating character is found, display an appropriate message.
+
+## 📥 Sample Input
+```text
+Enter a string: programming
+```
+
+## 📤 Sample Output
+```text
+First non-repeating character: p
+```
+
+## 🔍 Explanation
+For the input `programming`:
+- `p` appears once.
+- `r` appears twice.
+- `o` appears once.
+- The first non-repeating character is `p`.
+
+## ⏱️ Time Complexity
+**O(n²)** – Due to the use of nested for loops.
+
+## 📚 What I Learned
+- Learned how to find the first non-repeating character.
+- Understood character frequency counting.
+- Practiced nested loops and character comparison.
+- Improved string manipulation and problem-solving skills.
+
+## 🎯 Daily Progress
+Successfully completed **Day 91** of my 365 Days of Java Challenge!
